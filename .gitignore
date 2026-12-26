@@ -1,0 +1,18 @@
+# Dependencies
+node_modules/
+
+# Env / secrets
+.env
+.env.*
+!.env.example
+
+# IDE / OS
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Build / artifacts
+artifacts/
+cache/
+out/
+broadcast/
