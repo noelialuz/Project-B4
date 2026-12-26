@@ -1,0 +1,16 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  compile-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Verificar que los contratos compilan (solc)
+        uses: docker://ethereum/solc:0.8.26
+        with:
+          args: "--bin --abi --optimize -o /tmp/out $(ls *.sol 2>/dev/null || find . -name \"*.sol\" -not -path \"*/node_modules/*\")"
